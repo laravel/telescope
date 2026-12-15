@@ -48,6 +48,45 @@ class DatabaseEntriesRepositoryTest extends FeatureTestCase
         $this->assertSame('missing-id', $failedUpdates->first()->uuid);
     }
 
+    public function test_update_removes_tags_in_batches()
+    {
+        $entry = EntryModelFactory::new()->create();
+        $otherEntry = EntryModelFactory::new()->create();
+
+        $tags = array_map(fn ($i) => 'tag-'.$i, range(1, 501));
+
+        foreach (array_chunk($tags, 100) as $chunk) {
+            DB::table('telescope_entries_tags')->insert(array_map(fn ($tag) => [
+                'entry_uuid' => $entry->uuid,
+                'tag' => $tag,
+            ], $chunk));
+        }
+
+        DB::table('telescope_entries_tags')->insert([
+            ['entry_uuid' => $entry->uuid, 'tag' => 'keep'],
+            ['entry_uuid' => $otherEntry->uuid, 'tag' => 'tag-1'],
+        ]);
+
+        $deletes = [];
+
+        DB::listen(function ($query) use (&$deletes) {
+            if (str_starts_with($query->sql, 'delete') && str_contains($query->sql, 'telescope_entries_tags')) {
+                $deletes[] = $query->sql;
+            }
+        });
+
+        $repository = new DatabaseEntriesRepository('testbench');
+
+        $failedUpdates = $repository->update(collect([
+            (new EntryUpdate($entry->uuid, $entry->type, []))->removeTags($tags),
+        ]));
+
+        $this->assertCount(0, $failedUpdates);
+        $this->assertCount(2, $deletes);
+        $this->assertSame(['keep'], DB::table('telescope_entries_tags')->where('entry_uuid', $entry->uuid)->pluck('tag')->all());
+        $this->assertSame(['tag-1'], DB::table('telescope_entries_tags')->where('entry_uuid', $otherEntry->uuid)->pluck('tag')->all());
+    }
+
     public function test_prune_orders_deletes_to_avoid_deadlocks()
     {
         EntryModelFactory::new()->create(['created_at' => now()->subDays(2)]);
