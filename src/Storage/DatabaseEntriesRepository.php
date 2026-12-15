@@ -291,12 +291,12 @@ class DatabaseEntriesRepository implements Contract, ClearableRepository, Prunab
             }
         }
 
-        collect($entry->tagsChanges['removed'])->each(function ($tag) use ($entry) {
-            $this->table('telescope_entries_tags')->where([
-                'entry_uuid' => $entry->uuid,
-                'tag' => $tag,
-            ])->delete();
-        });
+        foreach (array_chunk($entry->tagsChanges['removed'], 500) as $tags) {
+            $this->table('telescope_entries_tags')
+                ->where('entry_uuid', $entry->uuid)
+                ->whereIn('tag', $tags)
+                ->delete();
+        }
     }
 
     /**
