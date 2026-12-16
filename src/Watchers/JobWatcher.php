@@ -4,7 +4,6 @@ namespace Laravel\Telescope\Watchers;
 
 use Illuminate\Bus\BatchRepository;
 use Illuminate\Contracts\Encryption\Encrypter;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Queue;
@@ -18,6 +17,7 @@ use Laravel\Telescope\ExtractTags;
 use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 use RuntimeException;
+use Throwable;
 
 class JobWatcher extends Watcher
 {
@@ -267,7 +267,7 @@ class JobWatcher extends Watcher
             $properties = ExtractProperties::from($command);
 
             return $properties['batchId'] ?? null;
-        } catch (ModelNotFoundException $e) {
+        } catch (Throwable $e) {
             if (preg_match('/"batchId";s:\d+:"([^"]+)"/', $data['command'], $matches)) {
                 return $matches[1];
             }

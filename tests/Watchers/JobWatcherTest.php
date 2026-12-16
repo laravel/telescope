@@ -6,12 +6,15 @@ use Exception;
 use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Jobs\Job;
 use Illuminate\Queue\QueueManager;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Laravel\Telescope\EntryType;
 use Laravel\Telescope\Telescope;
@@ -189,6 +192,39 @@ class JobWatcherTest extends FeatureTestCase
 
         $this->assertSame(sprintf('%s:%s', get_class($user), $user->getKey()), $entry->content['data']['user']);
     }
+
+    public function test_job_can_handle_serialized_model_from_a_connection_that_no_longer_exists()
+    {
+        config()->set('database.connections.tenant', ['driver' => 'sqlite', 'database' => ':memory:']);
+
+        Schema::connection('tenant')->create('users', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+        });
+
+        $user = new User;
+        $user->setConnection('tenant')->save();
+
+        $exceptions = [];
+
+        $this->app[ExceptionHandler::class]->reportable(function (Throwable $e) use (&$exceptions) {
+            $exceptions[] = $e;
+        });
+
+        $this->app->get(Dispatcher::class)->dispatch(
+            new MockedForgetConnectionJob($user)
+        );
+
+        $this->artisan('queue:work', [
+            'connection' => 'database',
+            '--once' => true,
+        ])->run();
+
+        $entry = $this->loadTelescopeEntries()->first();
+
+        $this->assertSame([], array_map(fn (Throwable $e) => get_class($e).': '.$e->getMessage(), $exceptions));
+        $this->assertSame('processed', $entry->content['status']);
+    }
 }
 
 class MockedBatchableJob implements ShouldQueue
@@ -228,6 +264,27 @@ class MockedDeleteUserJob implements ShouldQueue
     public function handle()
     {
         $this->user->delete();
+    }
+}
+
+class MockedForgetConnectionJob implements ShouldQueue
+{
+    use SerializesModels;
+
+    public $connection = 'database';
+
+    public $user;
+
+    public function __construct(User $user)
+    {
+        $this->user = $user;
+    }
+
+    public function handle()
+    {
+        DB::purge('tenant');
+
+        config()->set('database.connections.tenant', null);
     }
 }
 
