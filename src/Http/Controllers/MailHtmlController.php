@@ -18,7 +18,7 @@ class MailHtmlController extends Controller
     {
         return response($storage->find($id)->content['html'], 200, [
             'Content-Type' => 'text/html; charset=UTF-8',
-            'Content-Security-Policy' => 'sandbox allow-popups allow-popups-to-escape-sandbox',
+            'Content-Security-Policy' => "sandbox allow-popups allow-popups-to-escape-sandbox; frame-ancestors 'self'",
             'X-Content-Type-Options' => 'nosniff',
         ]);
     }

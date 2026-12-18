@@ -101,7 +101,7 @@ class RouteTest extends FeatureTestCase
 
         $this->get("/telescope/telescope-api/mail/{$entry->uuid}/preview")
             ->assertSuccessful()
-            ->assertHeader('Content-Security-Policy', 'sandbox allow-popups allow-popups-to-escape-sandbox')
+            ->assertHeader('Content-Security-Policy', "sandbox allow-popups allow-popups-to-escape-sandbox; frame-ancestors 'self'")
             ->assertHeader('Content-Type', 'text/html; charset=UTF-8')
             ->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertSee('<script>alert(document.domain)</script>', false);
