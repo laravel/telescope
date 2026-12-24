@@ -11,7 +11,7 @@
     "devDependencies": {
         "@vitejs/plugin-vue": "^6.0.10",
         "@vue/test-utils": "^2.5.1",
-        "axios": "^1.20",
+        "axios": "^1.22",
         "bootstrap": "^4.5.0",
         "copy-to-clipboard": "^3.3.3",
         "highlight.js": "^11.3.1",
