@@ -2,6 +2,10 @@
 
 namespace Laravel\Telescope\Tests\Watchers;
 
+use GuzzleHttp\Psr7\Request as PsrRequest;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Events\ConnectionFailed;
+use Illuminate\Http\Client\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -280,5 +284,21 @@ class ClientRequestWatcherTest extends FeatureTestCase
 
         $this->assertSame('first, second', $entry->content['headers']['x-foo']);
         $this->assertSame('single', $entry->content['headers']['x-bar']);
+    }
+
+    public function test_client_request_watcher_ignores_failed_connections_of_ignored_hosts()
+    {
+        $watcher = new ClientRequestWatcher(['ignore_hosts' => ['ignored.test']]);
+
+        foreach (['https://ignored.test', 'https://laravel.com'] as $url) {
+            $watcher->recordFailedRequest(new ConnectionFailed(
+                new Request(new PsrRequest('GET', $url)),
+                new ConnectionException('Connection refused')
+            ));
+        }
+
+        $uris = $this->loadTelescopeEntries()->pluck('content.uri')->all();
+
+        $this->assertSame(['https://laravel.com'], $uris);
     }
 }
