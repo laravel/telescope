@@ -35,7 +35,8 @@ class ClientRequestWatcher extends Watcher
      */
     public function recordFailedRequest(ConnectionFailed $event)
     {
-        if (! Telescope::isRecording()) {
+        if (! Telescope::isRecording() ||
+            $this->shouldIgnoreHost($event)) {
             return;
         }
 
