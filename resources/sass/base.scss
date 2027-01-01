@@ -9,8 +9,12 @@ $topbar-height: 3.5rem;
     }
 }
 
-body {
+// These sets only suit Apple's system font. Other fonts use the same codes for different glyphs...
+.apple body {
     font-feature-settings: 'ss06', 'ss07';
+}
+
+body {
     -webkit-font-smoothing: antialiased;
 
     &:has(.sidebar.open) {
