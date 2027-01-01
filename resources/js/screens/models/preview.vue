@@ -7,7 +7,6 @@ export default {
         StylesMixin,
     ],
 
-
     data(){
         return {
             entry: null,
@@ -19,23 +18,19 @@ export default {
 
 <template>
     <preview-screen title="Model Action" resource="models" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Model</td>
-                <td>
-                    {{ slotProps.entry.content.model }}
-                </td>
-            </tr>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.model }}</h2>
 
-            <tr>
-                <td class="table-fit text-muted">Action</td>
-                <td>
+                <div class="entry-summary-meta">
                     <span class="badge" :class="'badge-' + modelActionClass(slotProps.entry.content.action)">
                         {{ slotProps.entry.content.action }}
                     </span>
-                </td>
-            </tr>
+                </div>
+            </div>
+        </template>
 
+        <template #table-parameters="slotProps">
             <tr v-if="slotProps.entry.content.count">
                 <td class="table-fit text-muted">Hydrated</td>
                 <td>

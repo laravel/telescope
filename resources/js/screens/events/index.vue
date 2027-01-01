@@ -15,7 +15,7 @@ export default {}
 
         <template #row="slotProps">
             <td class="table-main" :title="slotProps.entry.content.name">
-                {{ truncate(slotProps.entry.content.name, 80) }}
+                {{ truncate(slotProps.entry.content.name, 300) }}
 
                 <span class="badge badge-secondary ml-2" v-if="slotProps.entry.content.broadcast"> Broadcast </span>
             </td>

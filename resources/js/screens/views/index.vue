@@ -22,7 +22,7 @@ export default {
         <template #row="slotProps">
             <td class="table-main">
                 {{ slotProps.entry.content.name }} <br />
-                <small class="text-muted">{{ truncate(slotProps.entry.content.path, 100) }}</small>
+                <small class="text-muted">{{ truncate(slotProps.entry.content.path, 300) }}</small>
             </td>
 
             <td data-label="Composers" class="table-fit text-right text-muted">

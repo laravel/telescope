@@ -24,7 +24,7 @@ export default {
         <template #row="slotProps">
             <td class="table-main">
                 <span :title="slotProps.entry.content.name">{{
-                    truncate(slotProps.entry.content.name || slotProps.entry.content.id, 68)
+                    truncate(slotProps.entry.content.name || slotProps.entry.content.id, 300)
                 }}</span
                 ><br />
                 <small class="text-muted">

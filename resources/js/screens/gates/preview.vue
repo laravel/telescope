@@ -6,7 +6,6 @@ export default {
         StylesMixin,
     ],
 
-
     data() {
         return {
             entry: null,
@@ -18,23 +17,19 @@ export default {
 
 <template>
     <preview-screen title="Gate Details" resource="gates" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Ability</td>
-                <td>
-                    {{ slotProps.entry.content.ability }}
-                </td>
-            </tr>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.ability }}</h2>
 
-            <tr>
-                <td class="table-fit text-muted">Result</td>
-                <td>
+                <div class="entry-summary-meta">
                     <span class="badge" :class="'badge-' + gateResultClass(slotProps.entry.content.result)">
                         {{ slotProps.entry.content.result }}
                     </span>
-                </td>
-            </tr>
+                </div>
+            </div>
+        </template>
 
+        <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Message</td>
                 <td>

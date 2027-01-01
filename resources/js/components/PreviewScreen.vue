@@ -150,7 +150,11 @@ export default {
     <div>
         <div class="card overflow-hidden">
             <div class="card-header d-flex align-items-center justify-content-between">
-                <h2 class="h6 m-0">{{ title }}</h2>
+                <slot v-if="ready && entry" name="summary" :entry="entry">
+                    <h2 class="h6 m-0">{{ title }}</h2>
+                </slot>
+
+                <h2 v-else class="h6 m-0">{{ title }}</h2>
             </div>
 
             <div
@@ -181,14 +185,14 @@ export default {
                             <td>{{ localTime(entry.created_at) }} ({{ timeAgo(entry.created_at) }})</td>
                         </tr>
 
+                        <slot name="table-parameters" :entry="entry"></slot>
+
                         <tr>
                             <td class="table-fit text-muted">Hostname</td>
                             <td>
                                 {{ entry.content.hostname }}
                             </td>
                         </tr>
-
-                        <slot name="table-parameters" :entry="entry"></slot>
 
                         <tr v-if="!entryPoint && job">
                             <td class="table-fit text-muted">Job</td>

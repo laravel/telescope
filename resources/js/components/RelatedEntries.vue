@@ -195,8 +195,8 @@ export default {
                 <tbody>
                     <tr v-for="entry in exceptions">
                         <td class="table-main" :title="entry.content.class">
-                            {{ truncate(entry.content.class, 70) }}<br />
-                            <small class="text-muted text-break">{{ truncate(entry.content.message, 200) }}</small>
+                            {{ truncate(entry.content.class, 300) }}<br />
+                            <small class="text-muted">{{ truncate(entry.content.message, 300) }}</small>
                         </td>
 
                         <td class="table-fit">
@@ -233,7 +233,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in logs">
                         <td class="table-main" :title="entry.content.message">
-                            {{ truncate(entry.content.message, 90) }}
+                            {{ truncate(entry.content.message, 300) }}
                         </td>
                         <td class="table-fit">
                             <span class="badge" :class="'badge-' + logLevelClass(entry.content.level)">
@@ -281,7 +281,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in queries">
                         <td class="table-main" :title="entry.content.sql">
-                            <code>{{ truncate(entry.content.sql, 110) }}</code>
+                            <code>{{ truncate(entry.content.sql, 300) }}</code>
                         </td>
 
                         <td class="table-fit text-right">
@@ -327,7 +327,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in models">
                         <td class="table-main" :title="entry.content.model">
-                            {{ truncate(entry.content.model, 100) }}
+                            {{ truncate(entry.content.model, 300) }}
                         </td>
                         <td data-label="Hydrated">{{ entry.content?.count }}</td>
                         <td class="table-fit">
@@ -370,7 +370,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in gates">
                         <td class="table-main" :title="entry.content.ability">
-                            {{ truncate(entry.content.ability, 80) }}
+                            {{ truncate(entry.content.ability, 300) }}
                         </td>
                         <td class="table-fit">
                             <span class="badge" :class="'badge-' + gateResultClass(entry.content.result)">
@@ -412,7 +412,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in jobs">
                         <td class="table-main">
-                            <span :title="entry.content.name">{{ truncate(entry.content.name, 68) }}</span
+                            <span :title="entry.content.name">{{ truncate(entry.content.name, 300) }}</span
                             ><br />
                             <small class="text-muted">
                                 Connection: {{ entry.content.connection }} | Queue: {{ entry.content.queue }}
@@ -459,7 +459,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in events">
                         <td class="table-main" :title="entry.content.name">
-                            {{ truncate(entry.content.name, 80) }}
+                            {{ truncate(entry.content.name, 300) }}
 
                             <span class="badge badge-info ml-2" v-if="entry.content.broadcast"> Broadcast </span>
                         </td>
@@ -502,7 +502,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in cache">
                         <td class="table-main" :title="entry.content.key">
-                            {{ truncate(entry.content.key, 100) }}
+                            {{ truncate(entry.content.key, 300) }}
                         </td>
                         <td class="table-fit">
                             <span class="badge" :class="'badge-' + cacheActionTypeClass(entry.content.type)">
@@ -544,7 +544,7 @@ export default {
                 <tbody>
                     <tr v-for="entry in redis">
                         <td class="table-main" :title="entry.content.command">
-                            {{ truncate(entry.content.command, 100) }}
+                            {{ truncate(entry.content.command, 300) }}
                         </td>
                         <td class="table-fit text-right text-muted">{{ entry.content.time }}ms</td>
 
@@ -582,7 +582,7 @@ export default {
                     <tr v-for="entry in mails">
                         <td class="table-main">
                             <span :title="entry.content.mailable">{{
-                                truncate(entry.content.mailable || '-', 70)
+                                truncate(entry.content.mailable || '-', 300)
                             }}</span>
 
                             <span class="badge badge-secondary ml-2" v-if="entry.content.queued"> Queued </span>
@@ -591,7 +591,7 @@ export default {
 
                             <small class="text-muted" :title="entry.content.subject">
                                 Subject:
-                                {{ truncate(entry.content.subject, 90) }}
+                                {{ truncate(entry.content.subject, 300) }}
                             </small>
                         </td>
 
@@ -630,7 +630,7 @@ export default {
                     <tr v-for="entry in notifications">
                         <td class="table-main">
                             <span :title="entry.content.notification">{{
-                                truncate(entry.content.notification || '-', 70)
+                                truncate(entry.content.notification || '-', 300)
                             }}</span>
 
                             <span class="badge badge-secondary ml-2" v-if="entry.content.queued"> Queued </span>
@@ -639,7 +639,7 @@ export default {
 
                             <small class="text-muted" :title="entry.content.notifiable">
                                 Recipient:
-                                {{ truncate(entry.content.notifiable, 90) }}
+                                {{ truncate(entry.content.notifiable, 300) }}
                             </small>
                         </td>
 
@@ -682,7 +682,7 @@ export default {
                     <tr v-for="entry in views">
                         <td class="table-main">
                             {{ entry.content.name }} <br />
-                            <small class="text-muted">{{ truncate(entry.content.path, 100) }}</small>
+                            <small class="text-muted">{{ truncate(entry.content.path, 300) }}</small>
                         </td>
 
                         <td data-label="Composers" class="table-fit text-right text-muted">
@@ -732,7 +732,7 @@ export default {
                         </td>
 
                         <td class="table-main" :title="entry.content.uri">
-                            {{ truncate(entry.content.uri, 60) }}
+                            {{ truncate(entry.content.uri, 300) }}
                         </td>
 
                         <td class="table-fit">

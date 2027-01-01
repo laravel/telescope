@@ -17,9 +17,9 @@ export default {}
 
         <template #row="slotProps">
             <td class="table-main" :title="slotProps.entry.content.class" v-if="!$route.query.family_hash">
-                {{ truncate(slotProps.entry.content.class, 70) }}<br />
+                {{ truncate(slotProps.entry.content.class, 300) }}<br />
 
-                <small class="text-muted">{{ truncate(slotProps.entry.content.message, 100) }}</small>
+                <small class="text-muted">{{ truncate(slotProps.entry.content.message, 300) }}</small>
             </td>
 
             <td data-label="Occurrences" class="table-fit text-right text-muted" v-if="!$route.query.family_hash && !$route.query.tag">
@@ -27,7 +27,7 @@ export default {}
             </td>
 
             <td class="table-main" :title="slotProps.entry.content.message" v-if="$route.query.family_hash">
-                {{ truncate(slotProps.entry.content.message, 80) }}<br />
+                {{ truncate(slotProps.entry.content.message, 300) }}<br />
 
                 <small class="text-muted">
                     <span v-if="slotProps.entry.content.user && slotProps.entry.content.user.email">

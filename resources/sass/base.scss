@@ -62,6 +62,13 @@ svg.icon {
             fill: $brand;
         }
 
+        // The toolbar leaves no room for the name on the narrowest phones...
+        span {
+            @media (max-width: 374.98px) {
+                display: none;
+            }
+        }
+
         .app-name {
             overflow: hidden;
             color: $text-muted;
@@ -327,6 +334,11 @@ button {
             }
         }
 
+        td:first-child > a {
+            color: $title-link-color;
+            font-weight: 500;
+        }
+
         th.table-fit,
         td.table-fit {
             width: 1%;
@@ -551,8 +563,8 @@ button {
     }
 
     &:hover {
-        background-color: darken($primary, 5%);
-        border-color: darken($primary, 5%);
+        background-color: $primary-hover;
+        border-color: $primary-hover;
     }
 }
 
@@ -732,9 +744,51 @@ button {
     }
 }
 
+// The main column takes the width the others leave and cuts its text at the edge...
 .card .table-stack td.table-main {
+    width: 100%;
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
     @include below(md) {
+        display: -webkit-box;
+        max-width: none;
         padding-right: 1.5rem !important;
+        white-space: normal;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+    }
+}
+
+.entry-summary {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    min-width: 0;
+    padding: 0.25rem 0;
+
+    h2 {
+        min-width: 0;
+        font-size: 1rem !important;
+        line-height: 1.5rem;
+    }
+
+    code {
+        font-size: inherit;
+    }
+}
+
+.entry-summary-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    @include media-breakpoint-up(md) {
+        margin-left: auto;
     }
 }
 

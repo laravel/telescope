@@ -19,50 +19,22 @@ export default {
 
 <template>
     <preview-screen title="HTTP Client Request Details" resource="client-requests" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Method</td>
-                <td>
-                    <span class="badge" :class="'badge-' + requestMethodClass(slotProps.entry.content.method)">
-                        {{ slotProps.entry.content.method }}
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <span class="badge" :class="'badge-' + requestMethodClass(slotProps.entry.content.method)">
+                    {{ slotProps.entry.content.method }}
+                </span>
+
+                <h2>{{ slotProps.entry.content.uri }}</h2>
+
+                <div class="entry-summary-meta">
+                    <span class="badge" :class="'badge-' + requestStatusClass(slotProps.entry.content.response_status)">
+                        {{ slotProps.entry.content.response_status ?? 'N/A' }}
                     </span>
-                </td>
-            </tr>
 
-            <tr>
-                <td class="table-fit text-muted">URI</td>
-                <td>
-                    {{ slotProps.entry.content.uri }}
-                </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Status</td>
-                <td>
-                    <span
-                        class="badge"
-                        :class="
-                            'badge-' +
-                            requestStatusClass(
-                                slotProps.entry.content.response_status !== undefined
-                                    ? slotProps.entry.content.response_status
-                                    : null
-                            )
-                        "
-                    >
-                        {{
-                            slotProps.entry.content.response_status !== undefined
-                                ? slotProps.entry.content.response_status
-                                : 'N/A'
-                        }}
-                    </span>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Duration</td>
-                <td>{{ slotProps.entry.content.duration || '-' }}ms</td>
-            </tr>
+                    <span class="text-muted" v-if="slotProps.entry.content.duration">{{ slotProps.entry.content.duration }}ms</span>
+                </div>
+            </div>
         </template>
 
         <template #after-attributes-card="slotProps">

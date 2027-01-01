@@ -10,7 +10,8 @@ $badge-font-weight: 500;
 $headings-font-weight: 500;
 
 $brand: #4040c8;
-$primary: $cloud-light-9;
+$primary: $slate-light-12;
+$primary-hover: mix($white, $primary, 10%);
 $secondary: $slate-light-9;
 $success: $jade-light-9;
 $info: $cyan-light-9;
@@ -29,10 +30,11 @@ $border-radius-lg: 8px;
 
 $link-color: $cloud-light-11;
 $link-hover-color: $cloud-light-10;
+$title-link-color: $body-color;
 
 $hover-bg: $slate-light-3;
 $icon-color: $slate-light-9;
-$focus-ring: 0 0 0 3px $cloud-light-4;
+$focus-ring: 0 0 0 3px $slate-light-4;
 
 $border-color: $slate-light-6;
 $table-border-color: $slate-light-4;
@@ -56,12 +58,12 @@ $modal-backdrop-bg: $black;
 $modal-footer-border-color: $table-border-color;
 $modal-header-border-color: $table-border-color;
 
-$new-entries-bg: $cloud-light-3;
+$new-entries-bg: $slate-light-3;
 $new-code-entries-bg: $slate-dark-5;
 
 $btn-bg: $white;
-$btn-active-color: $cloud-light-11;
-$btn-active-bg: $cloud-light-3;
+$btn-active-color: $body-color;
+$btn-active-bg: $slate-light-4;
 
 $badge-secondary-bg: $slate-light-3;
 $badge-secondary-border: $slate-light-5;

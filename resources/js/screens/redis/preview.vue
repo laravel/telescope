@@ -11,17 +11,22 @@ export default {
 
 <template>
     <preview-screen title="Redis Command Details" resource="redis" :id="$route.params.id">
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>Redis Command Details</h2>
+
+                <div class="entry-summary-meta">
+                    <span class="text-muted">{{ slotProps.entry.content.time }}ms</span>
+                </div>
+            </div>
+        </template>
+
         <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Connection</td>
                 <td>
                     {{ slotProps.entry.content.connection }}
                 </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Duration</td>
-                <td>{{ slotProps.entry.content.time }}ms</td>
             </tr>
         </template>
 

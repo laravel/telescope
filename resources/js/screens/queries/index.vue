@@ -15,7 +15,7 @@ export default {}
 
         <template #row="slotProps">
             <td class="table-main" :title="slotProps.entry.content.sql">
-                <code>{{ truncate(slotProps.entry.content.sql, 90) }}</code>
+                <code>{{ truncate(slotProps.entry.content.sql, 300) }}</code>
             </td>
 
             <td class="table-fit text-right text-muted">

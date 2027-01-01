@@ -16,7 +16,7 @@ export default {}
         <template #row="slotProps">
             <td class="table-main">
                 <span :title="slotProps.entry.content.notification">{{
-                    truncate(slotProps.entry.content.notification || '-', 70)
+                    truncate(slotProps.entry.content.notification || '-', 300)
                 }}</span>
 
                 <span class="badge badge-secondary ml-2" v-if="slotProps.entry.content.queued"> Queued </span>
@@ -25,7 +25,7 @@ export default {}
 
                 <small class="text-muted" :title="slotProps.entry.content.notifiable">
                     Recipient:
-                    {{ truncate(slotProps.entry.content.notifiable, 90) }}
+                    {{ truncate(slotProps.entry.content.notifiable, 300) }}
                 </small>
             </td>
 

@@ -66,6 +66,16 @@ export default {
 
 <template>
     <preview-screen title="Query Details" resource="queries" :id="$route.params.id" v-on:ready="highlightQuery()">
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>Query Details</h2>
+
+                <div class="entry-summary-meta">
+                    <span :class="slotProps.entry.content.slow ? 'badge badge-danger' : 'text-muted'">{{ slotProps.entry.content.time }}ms</span>
+                </div>
+            </div>
+        </template>
+
         <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Connection</td>
@@ -77,17 +87,6 @@ export default {
             <tr v-if="slotProps.entry.content.file">
                 <td class="table-fit text-muted">Location</td>
                 <td>{{ slotProps.entry.content.file }}:{{ slotProps.entry.content.line }}</td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Duration</td>
-                <td>
-                    <span class="badge badge-danger" v-if="slotProps.entry.content.slow">
-                        {{ slotProps.entry.content.time }}ms
-                    </span>
-
-                    <span v-else> {{ slotProps.entry.content.time }}ms </span>
-                </td>
             </tr>
         </template>
 

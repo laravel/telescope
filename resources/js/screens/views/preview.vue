@@ -7,7 +7,6 @@ export default {
         StylesMixin,
     ],
 
-
     data(){
         return {
             entry: null,
@@ -20,14 +19,13 @@ export default {
 
 <template>
     <preview-screen title="View Action" resource="views" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">View</td>
-                <td>
-                    {{ slotProps.entry.content.name }}
-                </td>
-            </tr>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.name }}</h2>
+            </div>
+        </template>
 
+        <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Path</td>
                 <td>

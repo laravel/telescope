@@ -9,11 +9,9 @@ export default {
         'stack-trace': Stacktrace
     },
 
-
     mixins: [
         StylesMixin,
     ],
-
 
     data(){
         return {
@@ -27,15 +25,16 @@ export default {
 
 <template>
     <preview-screen title="Log Details" resource="logs" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Level</td>
-                <td>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ truncate(slotProps.entry.content.message, 120) }}</h2>
+
+                <div class="entry-summary-meta">
                     <span class="badge" :class="'badge-' + logLevelClass(slotProps.entry.content.level)">
                         {{ slotProps.entry.content.level }}
                     </span>
-                </td>
-            </tr>
+                </div>
+            </div>
         </template>
 
         <template #after-attributes-card="slotProps">

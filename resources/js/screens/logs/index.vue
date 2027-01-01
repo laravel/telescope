@@ -21,7 +21,7 @@ export default {
 
         <template #row="slotProps">
             <td class="table-main" :title="slotProps.entry.content.message">
-                {{ truncate(slotProps.entry.content.message, 50) }}
+                {{ truncate(slotProps.entry.content.message, 300) }}
             </td>
 
             <td class="table-fit">

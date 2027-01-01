@@ -12,15 +12,14 @@ export default {
 
 <template>
     <preview-screen title="Event Details" resource="events" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Event</td>
-                <td>
-                    {{ slotProps.entry.content.name }}
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.name }}</h2>
 
-                    <span class="badge badge-secondary ml-2" v-if="slotProps.entry.content.broadcast"> Broadcast </span>
-                </td>
-            </tr>
+                <div class="entry-summary-meta">
+                    <span class="badge badge-secondary" v-if="slotProps.entry.content.broadcast">Broadcast</span>
+                </div>
+            </div>
         </template>
 
         <template #after-attributes-card="slotProps">

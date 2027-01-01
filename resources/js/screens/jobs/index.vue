@@ -21,7 +21,7 @@ export default {
 
         <template #row="slotProps">
             <td class="table-main">
-                <span :title="slotProps.entry.content.name">{{ truncate(slotProps.entry.content.name, 68) }}</span
+                <span :title="slotProps.entry.content.name">{{ truncate(slotProps.entry.content.name, 300) }}</span
                 ><br />
                 <small class="text-muted">
                     Connection: {{ slotProps.entry.content.connection }} | Queue: {{ slotProps.entry.content.queue }}

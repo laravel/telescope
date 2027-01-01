@@ -29,7 +29,7 @@ export default {
             </td>
 
             <td class="table-main" :title="slotProps.entry.content.uri">
-                {{ truncate(slotProps.entry.content.uri, 60) }}
+                {{ truncate(slotProps.entry.content.uri, 300) }}
             </td>
 
             <td class="table-fit">

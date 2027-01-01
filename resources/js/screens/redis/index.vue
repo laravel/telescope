@@ -15,7 +15,7 @@ export default {}
 
         <template #row="slotProps">
             <td class="table-main">
-                <code>{{ truncate(slotProps.entry.content.command, 80) }}</code>
+                <code>{{ truncate(slotProps.entry.content.command, 300) }}</code>
             </td>
 
             <td class="table-fit text-right text-muted">{{ slotProps.entry.content.time }}ms</td>

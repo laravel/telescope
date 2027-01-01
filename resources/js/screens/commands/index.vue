@@ -15,7 +15,7 @@ export default {}
 
         <template #row="slotProps">
             <td class="table-main" :title="slotProps.entry.content.command">
-                <code>{{ truncate(slotProps.entry.content.command, 90) }}</code>
+                <code>{{ truncate(slotProps.entry.content.command, 300) }}</code>
             </td>
 
             <td data-label="Exit Code" class="table-fit text-center text-muted">

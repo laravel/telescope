@@ -11,25 +11,21 @@ export default {
 
 <template>
     <preview-screen title="Scheduled Command Details" resource="schedule" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Description</td>
-                <td>
-                    {{ slotProps.entry.content.description || '-' }}
-                </td>
-            </tr>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.description || slotProps.entry.content.command }}</h2>
 
+                <div class="entry-summary-meta">
+                    <code>{{ slotProps.entry.content.expression }}</code>
+                </div>
+            </div>
+        </template>
+
+        <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Command</td>
                 <td>
                     <code>{{ slotProps.entry.content.command || '-' }}</code>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Expression</td>
-                <td>
-                    {{ slotProps.entry.content.expression }}
                 </td>
             </tr>
 

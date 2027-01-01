@@ -20,7 +20,7 @@ export default {
         </template>
 
         <template #row="slotProps">
-            <td class="table-main">{{ truncate(slotProps.entry.content.model, 70) }}</td>
+            <td class="table-main">{{ truncate(slotProps.entry.content.model, 300) }}</td>
 
             <td class="table-fit">
                 <span class="badge" :class="'badge-' + modelActionClass(slotProps.entry.content.action)">

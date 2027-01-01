@@ -21,7 +21,7 @@ export default {
         </template>
 
         <template #row="slotProps">
-            <td class="table-main">{{ truncate(slotProps.entry.content.ability, 80) }}</td>
+            <td class="table-main">{{ truncate(slotProps.entry.content.ability, 300) }}</td>
 
             <td class="table-fit">
                 <span class="badge" :class="'badge-' + gateResultClass(slotProps.entry.content.result)">
