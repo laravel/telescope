@@ -110,7 +110,7 @@ class Telescope
     public static $ignoreFrameworkEvents = true;
 
     /**
-     * Indicates if Telescope should use the dark theme.
+     * Indicates if Telescope should use the dark theme by default.
      *
      * @var bool
      */
@@ -793,7 +793,7 @@ class Telescope
     }
 
     /**
-     * Specifies that Telescope should use the dark theme.
+     * Specifies that Telescope should use the dark theme by default.
      *
      * @return static
      */
@@ -828,20 +828,22 @@ class Telescope
             throw new RuntimeException('Unable to load the Telescope dashboard app CSS.');
         }
 
-        $styles = match (static::$useDarkTheme) {
-            true => @file_get_contents(__DIR__.'/../dist/styles-dark.css'),
-            default => @file_get_contents(__DIR__.'/../dist/styles.css'),
-        };
-
-        if ($styles === false) {
-            throw new RuntimeException('Unable to load the '.(static::$useDarkTheme ? 'dark' : 'light').' Telescope dashboard styles.');
+        if (($light = @file_get_contents(__DIR__.'/../dist/styles.css')) === false) {
+            throw new RuntimeException('Unable to load the light Telescope dashboard styles.');
         }
+
+        if (($dark = @file_get_contents(__DIR__.'/../dist/styles-dark.css')) === false) {
+            throw new RuntimeException('Unable to load the dark Telescope dashboard styles.');
+        }
+
+        $darkMedia = static::$useDarkTheme ? 'all' : '(prefers-color-scheme: dark)';
 
         $nonceAttribute = static::$nonceAttribute;
 
         return new HtmlString(<<<HTML
             <style{$nonceAttribute}>{$app}</style>
-            <style{$nonceAttribute}>{$styles}</style>
+            <style{$nonceAttribute}>{$light}</style>
+            <style data-scheme="dark" media="{$darkMedia}"{$nonceAttribute}>{$dark}</style>
         HTML);
     }
 
@@ -881,6 +883,7 @@ class Telescope
             'path' => config('telescope.path'),
             'timezone' => config('app.timezone'),
             'recording' => ! cache('telescope:pause-recording'),
+            'darkTheme' => static::$useDarkTheme,
         ];
     }
 
