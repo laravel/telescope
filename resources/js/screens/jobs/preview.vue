@@ -26,23 +26,19 @@ export default {
 
 <template>
     <preview-screen title="Job Details" resource="jobs" :id="$route.params.id" entry-point="true">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Status</td>
-                <td>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.name }}</h2>
+
+                <div class="entry-summary-meta">
                     <span class="badge" :class="'badge-' + jobStatusClass(slotProps.entry.content.status)">
                         {{ slotProps.entry.content.status }}
                     </span>
-                </td>
-            </tr>
+                </div>
+            </div>
+        </template>
 
-            <tr>
-                <td class="table-fit text-muted">Job</td>
-                <td>
-                    {{ slotProps.entry.content.name }}
-                </td>
-            </tr>
-
+        <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Connection</td>
                 <td>
@@ -81,7 +77,7 @@ export default {
                                 id: slotProps.entry.content.data.batchId,
                             },
                         }"
-                        class="control-action"
+                        class="text-link"
                     >
                         {{ slotProps.entry.content.data.batchId }}
                     </router-link>
@@ -91,7 +87,7 @@ export default {
 
         <template #after-attributes-card="slotProps">
             <div>
-                <div class="card mt-5">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a

@@ -1,111 +1,84 @@
 @import 'colors';
 
-$font-family-base: Figtree, sans-serif;
+$font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-monospace: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 $font-weight-bold: 600;
+$font-size-base: 0.8125rem;
+$small-font-size: 0.75rem;
+$badge-font-size: 0.6875rem;
+$badge-font-weight: 500;
+$headings-font-weight: 500;
 
-$font-size-base: 1rem;
-$badge-font-size: 0.875rem;
+$brand: #6366f1;
+$primary: $slate-dark-12;
+$primary-hover: mix($black, $primary, 10%);
+$primary-text: $slate-dark-1;
+$secondary: $slate-dark-9;
+$success: $jade-dark-9;
+$info: $cyan-dark-9;
+$warning: $amber-dark-9;
+$danger: $ruby-dark-9;
 
-$primary: #4040c8;
-$secondary: $gray-600;
-$success: $emerald-600;
-$info: $blue-600;
-$warning: $amber-600;
-$danger: $red-600;
+$body-bg: $slate-dark-1;
+$body-color: $slate-dark-12;
+$body-secondary-color: $slate-dark-11;
+$text-muted: $body-secondary-color;
+$headings-color: $body-color;
 
-$body-bg: $gray-900;
-$body-color: $gray-100;
+$border-radius: 6px;
+$border-radius-sm: 6px;
+$border-radius-lg: 8px;
 
-$text-muted: $gray-400;
+$link-color: $body-color;
+$link-hover-color: $body-color;
 
-$border-radius-lg: 6px;
+$hover-bg: $slate-dark-3;
+$icon-color: $slate-dark-9;
+$focus-ring: 0 0 0 3px $slate-dark-5;
 
-$logo-color: $gray-200;
+$border-color: $slate-dark-6;
+$table-border-color: $slate-dark-4;
+$table-hover-bg: $slate-dark-3;
 
-$link-color: $indigo-400;
-$link-hover-color: $indigo-300;
-
-$sidebar-nav-color: $gray-400;
-$sidebar-nav-hover-color: $gray-300;
-$sidebar-nav-hover-bg: $gray-800;
-$sidebar-nav-icon-color: $gray-500;
-$sidebar-nav-active-bg: $gray-800;
-$sidebar-nav-active-color: $indigo-400;
-$sidebar-nav-active-icon-color: $indigo-500;
-
-$pill-link: $gray-400;
-$pill-link-active: $indigo-300;
-$pill-link-hover: $gray-200;
-
-$border-color: $gray-600;
-$table-border-color: $gray-700;
-$table-headers-color: $gray-800;
-$table-hover-bg: $gray-700;
-
-$header-border-color: $table-border-color;
-
-$input-bg: $gray-800;
-$input-color: $gray-200;
-$input-border-color: $border-color;
-
-$card-cap-bg: $gray-700;
-$card-bg-secondary: $gray-800;
-$card-bg: $gray-800;
+$card-bg: $slate-dark-2;
+$card-bg-secondary: $card-bg;
+$card-cap-bg: $slate-dark-2;
 $card-border-radius: $border-radius-lg;
 
-$code-bg: #292d3e;
+$input-bg: $slate-dark-3;
+$input-color: $body-color;
+$input-border-color: $slate-dark-7;
+$input-placeholder-color: $slate-dark-10;
 
-$modal-content-bg: $table-headers-color;
-$modal-backdrop-bg: $gray-600;
-$modal-footer-border-color: $input-border-color;
-$modal-header-border-color: $input-border-color;
+$code-color: $body-color;
+$code-bg: $slate-dark-1;
 
-$new-entries-bg: $indigo-900;
-$new-code-entries-bg: $gray-600;
+$modal-content-bg: $card-bg;
+$modal-backdrop-bg: $black;
+$modal-footer-border-color: $table-border-color;
+$modal-header-border-color: $table-border-color;
 
-$control-action-icon-color: $gray-500;
-$control-action-icon-hover: $indigo-400;
+$new-entries-bg: $slate-dark-4;
+$new-code-entries-bg: $slate-dark-5;
 
-$nav-pills-link-active-bg: $gray-800;
+$btn-bg: $slate-dark-3;
+$btn-active-color: $body-color;
+$btn-active-bg: $slate-dark-5;
 
-$dropdown-bg: $gray-700;
-$dropdown-link-color: $white;
-
-$btn-muted-color: $gray-400;
-$btn-muted-bg: $gray-800;
-$btn-muted-hover-color: $gray-300;
-$btn-muted-hover-bg: $gray-700;
-$btn-muted-active-color: $white;
-$btn-muted-active-bg: $primary;
-
-$badge-secondary-bg: $gray-300;
-$badge-secondary-color: $gray-700;
-$badge-success-bg: $emerald-500;
-$badge-success-color: $white;
-$badge-info-bg: $blue-500;
-$badge-info-color: $white;
-$badge-warning-bg: $amber-500;
-$badge-warning-color: $white;
-$badge-danger-bg: $red-500;
-$badge-danger-color: $white;
-
-$grid-breakpoints: (
-    xs: 0,
-    sm: 2px,
-    md: 8px,
-    lg: 9px,
-    xl: 10px,
-) !default;
-
-$container-max-widths: (
-    sm: 1137px,
-    md: 1138px,
-    lg: 1139px,
-    xl: 1140px,
-) !default;
-
-.form-control:-moz-focusring {
-    text-shadow: none !important;
-}
+$badge-secondary-bg: $slate-dark-3;
+$badge-secondary-border: $slate-dark-5;
+$badge-secondary-color: $slate-dark-11;
+$badge-success-bg: $jade-dark-3;
+$badge-success-border: $jade-dark-5;
+$badge-success-color: $jade-dark-11;
+$badge-info-bg: $cloud-dark-3;
+$badge-info-border: $cloud-dark-5;
+$badge-info-color: $cloud-dark-11;
+$badge-warning-bg: $amber-dark-3;
+$badge-warning-border: $amber-dark-5;
+$badge-warning-color: $amber-dark-11;
+$badge-danger-bg: $ruby-dark-3;
+$badge-danger-border: $ruby-dark-5;
+$badge-danger-color: $ruby-dark-11;
 
 @import 'base';

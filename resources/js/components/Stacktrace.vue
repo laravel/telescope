@@ -33,7 +33,7 @@ export default {
 
             <tr v-if="!showAll">
                 <td class="card-bg-secondary">
-                    <a href="*" v-on:click.prevent="showAll = true">Show All</a>
+                    <a href="*" class="text-link" v-on:click.prevent="showAll = true">Show all</a>
                 </td>
             </tr>
         </tbody>

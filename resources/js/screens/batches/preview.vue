@@ -23,21 +23,22 @@ export default {
 
 <template>
     <preview-screen title="Batch Details" resource="batches" :id="$route.params.id" entry-point="true">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Status</td>
-                <td>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.name || slotProps.entry.content.id }}</h2>
+
+                <div class="entry-summary-meta">
                     <small
-                        class="badge badge-danger badge-sm"
+                        class="badge badge-danger"
                         v-if="slotProps.entry.content.failedJobs > 0 && slotProps.entry.content.progress < 100"
                     >
                         Failures
                     </small>
-                    <small class="badge badge-success badge-sm" v-if="slotProps.entry.content.progress == 100">
+                    <small class="badge badge-success" v-if="slotProps.entry.content.progress == 100">
                         Finished
                     </small>
                     <small
-                        class="badge badge-secondary badge-sm"
+                        class="badge badge-secondary"
                         v-if="
                             slotProps.entry.content.totalJobs == 0 ||
                             (slotProps.entry.content.pendingJobs > 0 && !slotProps.entry.content.failedJobs)
@@ -45,9 +46,11 @@ export default {
                     >
                         Pending
                     </small>
-                </td>
-            </tr>
+                </div>
+            </div>
+        </template>
 
+        <template #table-parameters="slotProps">
             <tr v-if="slotProps.entry.content.cancelledAt">
                 <td class="table-fit text-muted">Cancelled At</td>
                 <td>
@@ -63,13 +66,6 @@ export default {
                     {{ localTime(slotProps.entry.content.finishedAt) }} ({{
                         timeAgo(slotProps.entry.content.finishedAt)
                     }})
-                </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Batch</td>
-                <td>
-                    {{ slotProps.entry.content.name || slotProps.entry.content.id }}
                 </td>
             </tr>
 
@@ -95,9 +91,9 @@ export default {
                             name: 'jobs',
                             query: { family_hash: slotProps.entry.family_hash },
                         }"
-                        class="control-action"
+                        class="text-link"
                     >
-                        {{ slotProps.entry.content.totalJobs }} Jobs
+                        {{ slotProps.entry.content.totalJobs }} jobs
                     </router-link>
                 </td>
             </tr>

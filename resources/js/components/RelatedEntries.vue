@@ -162,27 +162,15 @@ export default {
                 {title: "Redis", type: "redis", count: this.redis.length},
                 {title: "HTTP Client", type: "client_requests", count: this.clientRequests.length},
             ], tab => tab.count > 0);
-        },
-
-        separateTabs(){
-            return _.slice(this.tabs, 0, 7);
-        },
-
-        dropdownTabs(){
-            return _.slice(this.tabs, 7, 10);
-        },
-
-        dropdownTabSelected(){
-            return _.includes(_.map(this.dropdownTabs, 'type'), this.currentTab);
         }
     }
 }
 </script>
 
 <template>
-    <div class="card overflow-hidden mt-5" v-if="hasRelatedEntries">
+    <div class="card overflow-hidden mt-4" v-if="hasRelatedEntries">
         <ul class="nav nav-pills">
-            <li class="nav-item" v-for="tab in separateTabs">
+            <li class="nav-item" v-for="tab in tabs">
                 <a
                     class="nav-link"
                     :class="{ active: currentTab == tab.type }"
@@ -193,32 +181,10 @@ export default {
                     {{ tab.title }} ({{ tab.count }})
                 </a>
             </li>
-            <li class="nav-item dropdown" v-if="dropdownTabs.length">
-                <a
-                    class="nav-link dropdown-toggle"
-                    :class="{ active: dropdownTabSelected }"
-                    data-toggle="dropdown"
-                    href="#"
-                    role="button"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >More</a
-                >
-                <div class="dropdown-menu">
-                    <a
-                        class="dropdown-item"
-                        :class="{ active: currentTab == tab.type }"
-                        href="#"
-                        v-for="tab in dropdownTabs"
-                        v-on:click.prevent="activateTab(tab.type)"
-                        >{{ tab.title }} ({{ tab.count }})</a
-                    >
-                </div>
-            </li>
         </ul>
         <div>
             <!-- Related Exceptions -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'exceptions' && exceptions.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'exceptions' && exceptions.length">
                 <thead>
                     <tr>
                         <th>Message</th>
@@ -228,9 +194,9 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in exceptions">
-                        <td :title="entry.content.class">
-                            {{ truncate(entry.content.class, 70) }}<br />
-                            <small class="text-muted text-break">{{ truncate(entry.content.message, 200) }}</small>
+                        <td class="table-main" :title="entry.content.class">
+                            {{ truncate(entry.content.class, 300) }}<br />
+                            <small class="text-muted">{{ truncate(entry.content.message, 300) }}</small>
                         </td>
 
                         <td class="table-fit">
@@ -244,7 +210,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -255,7 +221,7 @@ export default {
             </table>
 
             <!-- Related Logs -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'logs' && logs.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'logs' && logs.length">
                 <thead>
                     <tr>
                         <th>Message</th>
@@ -266,8 +232,8 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in logs">
-                        <td :title="entry.content.message">
-                            {{ truncate(entry.content.message, 90) }}
+                        <td class="table-main" :title="entry.content.message">
+                            {{ truncate(entry.content.message, 300) }}
                         </td>
                         <td class="table-fit">
                             <span class="badge" :class="'badge-' + logLevelClass(entry.content.level)">
@@ -286,7 +252,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -297,7 +263,7 @@ export default {
             </table>
 
             <!-- Related Queries -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'queries' && queries.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'queries' && queries.length">
                 <thead>
                     <tr>
                         <th>
@@ -314,8 +280,8 @@ export default {
                 </thead>
                 <tbody>
                     <tr v-for="entry in queries">
-                        <td :title="entry.content.sql">
-                            <code>{{ truncate(entry.content.sql, 110) }}</code>
+                        <td class="table-main" :title="entry.content.sql">
+                            <code>{{ truncate(entry.content.sql, 300) }}</code>
                         </td>
 
                         <td class="table-fit text-right">
@@ -337,7 +303,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -348,7 +314,7 @@ export default {
             </table>
 
             <!-- Related Model Actions -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'models' && models.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'models' && models.length">
                 <thead>
                     <tr>
                         <th>Model</th>
@@ -360,10 +326,10 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in models">
-                        <td :title="entry.content.model">
-                            {{ truncate(entry.content.model, 100) }}
+                        <td class="table-main" :title="entry.content.model">
+                            {{ truncate(entry.content.model, 300) }}
                         </td>
-                        <td>{{ entry.content?.count }}</td>
+                        <td data-label="Hydrated">{{ entry.content?.count }}</td>
                         <td class="table-fit">
                             <span class="badge" :class="'badge-' + modelActionClass(entry.content.action)">
                                 {{ entry.content.action }}
@@ -381,7 +347,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -392,7 +358,7 @@ export default {
             </table>
 
             <!-- Related Gates -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'gates' && gates.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'gates' && gates.length">
                 <thead>
                     <tr>
                         <th>Ability</th>
@@ -403,8 +369,8 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in gates">
-                        <td :title="entry.content.ability">
-                            {{ truncate(entry.content.ability, 80) }}
+                        <td class="table-main" :title="entry.content.ability">
+                            {{ truncate(entry.content.ability, 300) }}
                         </td>
                         <td class="table-fit">
                             <span class="badge" :class="'badge-' + gateResultClass(entry.content.result)">
@@ -423,7 +389,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -434,7 +400,7 @@ export default {
             </table>
 
             <!-- Related Jobs -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'jobs' && jobs.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'jobs' && jobs.length">
                 <thead>
                     <tr>
                         <th>Job</th>
@@ -445,8 +411,8 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in jobs">
-                        <td>
-                            <span :title="entry.content.name">{{ truncate(entry.content.name, 68) }}</span
+                        <td class="table-main">
+                            <span :title="entry.content.name">{{ truncate(entry.content.name, 300) }}</span
                             ><br />
                             <small class="text-muted">
                                 Connection: {{ entry.content.connection }} | Queue: {{ entry.content.queue }}
@@ -470,7 +436,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -481,7 +447,7 @@ export default {
             </table>
 
             <!-- Related Events -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'events' && events.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'events' && events.length">
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -492,13 +458,13 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in events">
-                        <td :title="entry.content.name">
-                            {{ truncate(entry.content.name, 80) }}
+                        <td class="table-main" :title="entry.content.name">
+                            {{ truncate(entry.content.name, 300) }}
 
                             <span class="badge badge-info ml-2" v-if="entry.content.broadcast"> Broadcast </span>
                         </td>
 
-                        <td class="table-fit text-right text-muted">
+                        <td data-label="Listeners" class="table-fit text-right text-muted">
                             {{ entry.content.listeners.length }}
                         </td>
 
@@ -513,7 +479,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -524,7 +490,7 @@ export default {
             </table>
 
             <!-- Related Cache -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'cache' && cache.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'cache' && cache.length">
                 <thead>
                     <tr>
                         <th>Key</th>
@@ -535,8 +501,8 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in cache">
-                        <td :title="entry.content.key">
-                            {{ truncate(entry.content.key, 100) }}
+                        <td class="table-main" :title="entry.content.key">
+                            {{ truncate(entry.content.key, 300) }}
                         </td>
                         <td class="table-fit">
                             <span class="badge" :class="'badge-' + cacheActionTypeClass(entry.content.type)">
@@ -555,7 +521,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -566,7 +532,7 @@ export default {
             </table>
 
             <!-- Related Redis Commands -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'redis' && redis.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'redis' && redis.length">
                 <thead>
                     <tr>
                         <th>Command</th>
@@ -577,8 +543,8 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in redis">
-                        <td :title="entry.content.command">
-                            {{ truncate(entry.content.command, 100) }}
+                        <td class="table-main" :title="entry.content.command">
+                            {{ truncate(entry.content.command, 300) }}
                         </td>
                         <td class="table-fit text-right text-muted">{{ entry.content.time }}ms</td>
 
@@ -593,7 +559,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -604,7 +570,7 @@ export default {
             </table>
 
             <!-- Related Mail -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'mails' && mails.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'mails' && mails.length">
                 <thead>
                     <tr>
                         <th>Mailable</th>
@@ -614,9 +580,9 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in mails">
-                        <td>
+                        <td class="table-main">
                             <span :title="entry.content.mailable">{{
-                                truncate(entry.content.mailable || '-', 70)
+                                truncate(entry.content.mailable || '-', 300)
                             }}</span>
 
                             <span class="badge badge-secondary ml-2" v-if="entry.content.queued"> Queued </span>
@@ -625,7 +591,7 @@ export default {
 
                             <small class="text-muted" :title="entry.content.subject">
                                 Subject:
-                                {{ truncate(entry.content.subject, 90) }}
+                                {{ truncate(entry.content.subject, 300) }}
                             </small>
                         </td>
 
@@ -640,7 +606,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -651,7 +617,7 @@ export default {
             </table>
 
             <!-- Related Notifications -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'notifications' && notifications.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'notifications' && notifications.length">
                 <thead>
                     <tr>
                         <th>Notification</th>
@@ -662,9 +628,9 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in notifications">
-                        <td>
+                        <td class="table-main">
                             <span :title="entry.content.notification">{{
-                                truncate(entry.content.notification || '-', 70)
+                                truncate(entry.content.notification || '-', 300)
                             }}</span>
 
                             <span class="badge badge-secondary ml-2" v-if="entry.content.queued"> Queued </span>
@@ -673,7 +639,7 @@ export default {
 
                             <small class="text-muted" :title="entry.content.notifiable">
                                 Recipient:
-                                {{ truncate(entry.content.notifiable, 90) }}
+                                {{ truncate(entry.content.notifiable, 300) }}
                             </small>
                         </td>
 
@@ -692,7 +658,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -703,7 +669,7 @@ export default {
             </table>
 
             <!-- Related Views -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'views' && views.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'views' && views.length">
                 <thead>
                     <tr>
                         <th>Name</th>
@@ -714,12 +680,12 @@ export default {
 
                 <tbody>
                     <tr v-for="entry in views">
-                        <td>
+                        <td class="table-main">
                             {{ entry.content.name }} <br />
-                            <small class="text-muted">{{ truncate(entry.content.path, 100) }}</small>
+                            <small class="text-muted">{{ truncate(entry.content.path, 300) }}</small>
                         </td>
 
-                        <td class="table-fit text-right text-muted">
+                        <td data-label="Composers" class="table-fit text-right text-muted">
                             {{ entry.content.composers ? entry.content.composers.length : 0 }}
                         </td>
 
@@ -734,7 +700,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>
@@ -745,7 +711,7 @@ export default {
             </table>
 
             <!-- Related Http Client Requests -->
-            <table class="table table-hover mb-0" v-show="currentTab == 'client_requests' && clientRequests.length">
+            <table class="table table-hover table-stack mb-0" v-show="currentTab == 'client_requests' && clientRequests.length">
                 <thead>
                     <tr>
                         <th>Verb</th>
@@ -765,8 +731,8 @@ export default {
                             </span>
                         </td>
 
-                        <td :title="entry.content.uri">
-                            {{ truncate(entry.content.uri, 60) }}
+                        <td class="table-main" :title="entry.content.uri">
+                            {{ truncate(entry.content.uri, 300) }}
                         </td>
 
                         <td class="table-fit">
@@ -811,7 +777,7 @@ export default {
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                                     <path
                                         fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                                         clip-rule="evenodd"
                                     />
                                 </svg>

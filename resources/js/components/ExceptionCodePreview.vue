@@ -29,7 +29,12 @@ export default {
 </template>
 
 <style scoped>
+p {
+    width: max-content;
+    min-width: 100%;
+}
+
 .highlight {
-    background-color: #ff647a;
+    background-color: rgba(229, 70, 102, 0.35);
 }
 </style>

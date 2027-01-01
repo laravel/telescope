@@ -41,14 +41,18 @@ export default {
 
 <template>
     <preview-screen title="Exception Details" resource="exceptions" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Type</td>
-                <td>
-                    {{ slotProps.entry.content.class }}
-                </td>
-            </tr>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.class }}</h2>
 
+                <div class="entry-summary-meta">
+                    <span class="badge badge-success" v-if="entry.content.resolved_at">Resolved</span>
+                    <span class="badge badge-danger" v-else>Unresolved</span>
+                </div>
+            </div>
+        </template>
+
+        <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Location</td>
                 <td>{{ slotProps.entry.content.file }}:{{ slotProps.entry.content.line }}</td>
@@ -62,9 +66,9 @@ export default {
                             name: 'exceptions',
                             query: { family_hash: slotProps.entry.family_hash },
                         }"
-                        class="control-action"
+                        class="text-link"
                     >
-                        View Other Occurrences
+                        View other occurrences
                     </router-link>
                 </td>
             </tr>
@@ -86,8 +90,8 @@ export default {
         </template>
 
         <template #after-attributes-card="slotProps">
-            <div class="mt-5">
-                <div class="card mt-5 overflow-hidden">
+            <div class="mt-4">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a

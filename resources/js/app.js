@@ -12,10 +12,13 @@ import indexScreen from './components/IndexScreen.vue';
 import previewScreen from './components/PreviewScreen.vue';
 import alert from './components/Alert.vue';
 import copyClipboard from './components/CopyClipboard.vue';
+import schemeToggler from './components/SchemeToggler.vue';
 
 import 'bootstrap';
 
 const LOCALSTORAGE_AUTOLOAD_KEY = 'telescopeAutoLoadsNewEntries';
+
+document.documentElement.classList.toggle('apple', /Mac|iPhone|iPad|iPod/.test(navigator.platform));
 
 let token = document.head.querySelector('meta[name="csrf-token"]');
 
@@ -55,6 +58,8 @@ const app = createApp({
             autoLoadsNewEntries: localStorage[LOCALSTORAGE_AUTOLOAD_KEY] === '1',
 
             recording: Telescope.recording,
+
+            navOpen: false,
         };
     },
 
@@ -103,6 +108,7 @@ app.component('index-screen', indexScreen);
 app.component('preview-screen', previewScreen);
 app.component('alert', alert);
 app.component('copy-clipboard', copyClipboard);
+app.component('scheme-toggler', schemeToggler);
 
 app.mixin(Base);
 

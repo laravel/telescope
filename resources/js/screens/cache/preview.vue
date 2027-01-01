@@ -6,7 +6,6 @@ export default {
         StylesMixin,
     ],
 
-
     data() {
         return {
             entry: null,
@@ -24,23 +23,19 @@ export default {
 
 <template>
     <preview-screen title="Cache Details" resource="cache" :id="$route.params.id">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Action</td>
-                <td>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.key }}</h2>
+
+                <div class="entry-summary-meta">
                     <span class="badge" :class="'badge-' + cacheActionTypeClass(slotProps.entry.content.type)">
                         {{ slotProps.entry.content.type }}
                     </span>
-                </td>
-            </tr>
+                </div>
+            </div>
+        </template>
 
-            <tr>
-                <td class="table-fit text-muted">Key</td>
-                <td>
-                    {{ slotProps.entry.content.key }}
-                </td>
-            </tr>
-
+        <template #table-parameters="slotProps">
             <tr v-if="slotProps.entry.content.expiration">
                 <td class="table-fit text-muted">Expiration</td>
                 <td>
@@ -51,7 +46,7 @@ export default {
 
         <template #after-attributes-card="slotProps">
             <div>
-                <div class="card mt-5 overflow-hidden" v-if="slotProps.entry.content.value">
+                <div class="card mt-4 overflow-hidden" v-if="slotProps.entry.content.value">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a class="nav-link active">Value</a>

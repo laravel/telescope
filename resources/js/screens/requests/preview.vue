@@ -19,16 +19,25 @@ export default {
 
 <template>
     <preview-screen title="Request Details" resource="requests" :id="$route.params.id" entry-point="true">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Method</td>
-                <td>
-                    <span class="badge" :class="'badge-' + requestMethodClass(slotProps.entry.content.method)">
-                        {{ slotProps.entry.content.method }}
-                    </span>
-                </td>
-            </tr>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <span class="badge" :class="'badge-' + requestMethodClass(slotProps.entry.content.method)">
+                    {{ slotProps.entry.content.method }}
+                </span>
 
+                <h2>{{ slotProps.entry.content.uri }}</h2>
+
+                <div class="entry-summary-meta">
+                    <span class="badge" :class="'badge-' + requestStatusClass(slotProps.entry.content.response_status)">
+                        {{ slotProps.entry.content.response_status }}
+                    </span>
+
+                    <span class="text-muted" v-if="slotProps.entry.content.duration">{{ slotProps.entry.content.duration }}ms</span>
+                </div>
+            </div>
+        </template>
+
+        <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Controller Action</td>
                 <td>
@@ -41,27 +50,6 @@ export default {
                 <td>
                     {{ slotProps.entry.content.middleware.join(', ') }}
                 </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Path</td>
-                <td>
-                    {{ slotProps.entry.content.uri }}
-                </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Status</td>
-                <td>
-                    <span class="badge" :class="'badge-' + requestStatusClass(slotProps.entry.content.response_status)">
-                        {{ slotProps.entry.content.response_status }}
-                    </span>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="table-fit text-muted">Duration</td>
-                <td>{{ slotProps.entry.content.duration || '-' }} ms</td>
             </tr>
 
             <tr>
@@ -79,7 +67,7 @@ export default {
 
         <template #after-attributes-card="slotProps">
             <div>
-                <div class="card mt-5 overflow-hidden">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a
@@ -106,7 +94,7 @@ export default {
                         </copy-clipboard>
                     </div>
                 </div>
-                <div class="card mt-5">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a

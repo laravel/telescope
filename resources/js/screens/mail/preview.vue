@@ -24,13 +24,21 @@ export default {
 
 <template>
     <preview-screen title="Mail Details" resource="mail" :id="$route.params.id">
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2>{{ slotProps.entry.content.subject || slotProps.entry.content.mailable }}</h2>
+
+                <div class="entry-summary-meta">
+                    <span class="badge badge-secondary" v-if="slotProps.entry.content.queued">Queued</span>
+                </div>
+            </div>
+        </template>
+
         <template #table-parameters="slotProps">
             <tr>
                 <td class="table-fit text-muted">Mailable</td>
                 <td>
                     {{ slotProps.entry.content.mailable }}
-
-                    <span class="badge badge-secondary ml-2" v-if="slotProps.entry.content.queued"> Queued </span>
                 </td>
             </tr>
 
@@ -70,16 +78,9 @@ export default {
             </tr>
 
             <tr>
-                <td class="table-fit text-muted">Subject</td>
-                <td>
-                    {{ slotProps.entry.content.subject }}
-                </td>
-            </tr>
-
-            <tr>
                 <td class="table-fit text-muted">Download</td>
                 <td>
-                    <a :href="Telescope.basePath + '/telescope-api/mail/' + $route.params.id + '/download'"
+                    <a class="text-link" :href="Telescope.basePath + '/telescope-api/mail/' + $route.params.id + '/download'"
                         >Download .eml file</a
                     >
                 </td>
@@ -87,8 +88,8 @@ export default {
         </template>
 
         <template #after-attributes-card="slotProps">
-            <div class="mt-5">
-                <div class="card">
+            <div class="mt-4">
+                <div class="card overflow-hidden">
                     <iframe
                         :src="Telescope.basePath + '/telescope-api/mail/' + $route.params.id + '/preview'"
                         sandbox="allow-popups allow-popups-to-escape-sandbox"

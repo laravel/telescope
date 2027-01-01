@@ -150,7 +150,11 @@ export default {
     <div>
         <div class="card overflow-hidden">
             <div class="card-header d-flex align-items-center justify-content-between">
-                <h2 class="h6 m-0">{{ title }}</h2>
+                <slot v-if="ready && entry" name="summary" :entry="entry">
+                    <h2 class="h6 m-0">{{ title }}</h2>
+                </slot>
+
+                <h2 v-else class="h6 m-0">{{ title }}</h2>
             </div>
 
             <div
@@ -173,13 +177,15 @@ export default {
                 <span>No entry found.</span>
             </div>
 
-            <div class="table-responsive border-top">
-                <table v-if="ready && entry" class="table mb-0 card-bg-secondary table-borderless">
+            <div>
+                <table v-if="ready && entry" class="table table-details mb-0">
                     <tbody>
                         <tr>
                             <td class="table-fit text-muted">Time</td>
                             <td>{{ localTime(entry.created_at) }} ({{ timeAgo(entry.created_at) }})</td>
                         </tr>
+
+                        <slot name="table-parameters" :entry="entry"></slot>
 
                         <tr>
                             <td class="table-fit text-muted">Hostname</td>
@@ -187,8 +193,6 @@ export default {
                                 {{ entry.content.hostname }}
                             </td>
                         </tr>
-
-                        <slot name="table-parameters" :entry="entry"></slot>
 
                         <tr v-if="!entryPoint && job">
                             <td class="table-fit text-muted">Job</td>
@@ -198,9 +202,9 @@ export default {
                                         name: 'job-preview',
                                         params: { id: job.id },
                                     }"
-                                    class="control-action"
+                                    class="text-link"
                                 >
-                                    View Job
+                                    View job
                                 </router-link>
                             </td>
                         </tr>
@@ -213,9 +217,9 @@ export default {
                                         name: 'request-preview',
                                         params: { id: request.id },
                                     }"
-                                    class="control-action"
+                                    class="text-link"
                                 >
-                                    View Request
+                                    View request
                                 </router-link>
                             </td>
                         </tr>
@@ -228,9 +232,9 @@ export default {
                                         name: 'command-preview',
                                         params: { id: command.id },
                                     }"
-                                    class="control-action"
+                                    class="text-link"
                                 >
-                                    View Command
+                                    View command
                                 </router-link>
                             </td>
                         </tr>
@@ -259,44 +263,27 @@ export default {
         </div>
 
         <!-- User Information -->
-        <div class="card mt-5" v-if="ready && entry && entry.content.user && entry.content.user.id">
+        <div class="card mt-4 overflow-hidden" v-if="ready && entry && entry.content.user && entry.content.user.id">
             <div class="card-header d-flex align-items-center justify-content-between">
                 <h5>Authenticated User</h5>
             </div>
 
-            <table class="table mb-0 card-bg-secondary table-borderless">
-                <tr>
-                    <td class="table-fit text-muted">ID</td>
+            <div class="user-summary">
+                <img
+                    :src="entry.content.user.avatar"
+                    alt=""
+                    class="rounded-circle"
+                    height="40"
+                    width="40"
+                    v-if="entry.content.user.avatar"
+                />
 
-                    <td>
-                        {{ entry.content.user.id }}
-                    </td>
-                </tr>
-
-                <tr v-if="entry.content.user.name">
-                    <td class="table-fit text-muted align-middle">Name</td>
-
-                    <td class="align-middle">
-                        <img
-                            :src="entry.content.user.avatar"
-                            :alt="entry.content.user.name"
-                            class="mr-2 rounded-circle"
-                            height="40"
-                            width="40"
-                            v-if="entry.content.user.avatar"
-                        />
-                        {{ entry.content.user.name }}
-                    </td>
-                </tr>
-
-                <tr v-if="entry.content.user.email">
-                    <td class="table-fit text-muted">Email Address</td>
-
-                    <td>
-                        {{ entry.content.user.email }}
-                    </td>
-                </tr>
-            </table>
+                <div>
+                    <div v-if="entry.content.user.name">{{ entry.content.user.name }}</div>
+                    <div v-if="entry.content.user.email">{{ entry.content.user.email }}</div>
+                    <div class="text-muted">ID {{ entry.content.user.id }}</div>
+                </div>
+            </div>
         </div>
 
         <slot v-if="ready && entry" name="after-attributes-card" :entry="entry"></slot>

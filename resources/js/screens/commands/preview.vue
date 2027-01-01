@@ -14,25 +14,21 @@ export default {
 
 <template>
     <preview-screen title="Command Details" resource="commands" :id="$route.params.id" entry-point="true">
-        <template #table-parameters="slotProps">
-            <tr>
-                <td class="table-fit text-muted">Command</td>
-                <td>
-                    <code>{{ slotProps.entry.content.command }}</code>
-                </td>
-            </tr>
+        <template #summary="slotProps">
+            <div class="entry-summary">
+                <h2><code>{{ slotProps.entry.content.command }}</code></h2>
 
-            <tr>
-                <td class="table-fit text-muted">Exit Code</td>
-                <td>
-                    {{ slotProps.entry.content.exit_code }}
-                </td>
-            </tr>
+                <div class="entry-summary-meta">
+                    <span class="badge" :class="slotProps.entry.content.exit_code ? 'badge-danger' : 'badge-success'">
+                        Exit {{ slotProps.entry.content.exit_code }}
+                    </span>
+                </div>
+            </div>
         </template>
 
         <template #after-attributes-card="slotProps">
             <div>
-                <div class="card mt-5 overflow-hidden">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a
