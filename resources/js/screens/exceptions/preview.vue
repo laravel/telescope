@@ -66,9 +66,9 @@ export default {
                             name: 'exceptions',
                             query: { family_hash: slotProps.entry.family_hash },
                         }"
-                        class="control-action"
+                        class="text-link"
                     >
-                        View Other Occurrences
+                        View other occurrences
                     </router-link>
                 </td>
             </tr>

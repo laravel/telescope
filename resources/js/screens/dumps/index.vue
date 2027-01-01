@@ -184,7 +184,7 @@ export default {
                                 name: 'request-preview',
                                 params: { id: entry.content.entry_point_uuid },
                             }"
-                            class="control-action"
+                            class="text-link"
                             v-if="entry.content.entry_point_type == 'request'"
                         >
                             Request: {{ entry.content.entry_point_description }}
@@ -194,7 +194,7 @@ export default {
                                 name: 'job-preview',
                                 params: { id: entry.content.entry_point_uuid },
                             }"
-                            class="control-action"
+                            class="text-link"
                             v-if="entry.content.entry_point_type == 'job'"
                         >
                             Job: {{ entry.content.entry_point_description }}
@@ -204,7 +204,7 @@ export default {
                                 name: 'command-preview',
                                 params: { id: entry.content.entry_point_uuid },
                             }"
-                            class="control-action"
+                            class="text-link"
                             v-if="entry.content.entry_point_type == 'command'"
                         >
                             Command: {{ entry.content.entry_point_description }}

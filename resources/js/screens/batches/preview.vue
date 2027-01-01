@@ -91,9 +91,9 @@ export default {
                             name: 'jobs',
                             query: { family_hash: slotProps.entry.family_hash },
                         }"
-                        class="control-action"
+                        class="text-link"
                     >
-                        {{ slotProps.entry.content.totalJobs }} Jobs
+                        {{ slotProps.entry.content.totalJobs }} jobs
                     </router-link>
                 </td>
             </tr>

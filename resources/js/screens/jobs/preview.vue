@@ -77,7 +77,7 @@ export default {
                                 id: slotProps.entry.content.data.batchId,
                             },
                         }"
-                        class="control-action"
+                        class="text-link"
                     >
                         {{ slotProps.entry.content.data.batchId }}
                     </router-link>

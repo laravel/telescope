@@ -80,7 +80,7 @@ export default {
             <tr>
                 <td class="table-fit text-muted">Download</td>
                 <td>
-                    <a :href="Telescope.basePath + '/telescope-api/mail/' + $route.params.id + '/download'"
+                    <a class="text-link" :href="Telescope.basePath + '/telescope-api/mail/' + $route.params.id + '/download'"
                         >Download .eml file</a
                     >
                 </td>
