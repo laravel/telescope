@@ -135,9 +135,7 @@ svg.icon {
         border-right: 1px solid $table-border-color;
         visibility: hidden;
         transform: translateX(-100%);
-        transition:
-            transform 0.2s ease,
-            visibility 0.2s;
+        transition: transform 0.2s ease, visibility 0.2s;
 
         &.open {
             visibility: visible;
@@ -536,9 +534,7 @@ button {
 .btn-primary,
 .btn-success,
 .btn-danger {
-    box-shadow:
-        inset 0 1px rgba($white, 0.15),
-        0 1px 2px rgba($black, 0.06);
+    box-shadow: inset 0 1px rgba($white, 0.15), 0 1px 2px rgba($black, 0.06);
 
     &,
     &:hover,
