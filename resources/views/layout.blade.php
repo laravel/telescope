@@ -14,7 +14,7 @@
 
     <!-- Style sheets-->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600|ibm-plex-mono:400,500" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,500" rel="stylesheet" />
 
     {{ Laravel\Telescope\Telescope::css() }}
     {{ Laravel\Telescope\Telescope::js() }}
