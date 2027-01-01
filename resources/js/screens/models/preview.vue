@@ -47,7 +47,7 @@ export default {
         <template #after-attributes-card="slotProps">
             <div>
                 <div
-                    class="card mt-5 overflow-hidden"
+                    class="card mt-4 overflow-hidden"
                     v-if="slotProps.entry.content.action != 'deleted' && slotProps.entry.content.changes"
                 >
                     <ul class="nav nav-pills">

@@ -28,7 +28,7 @@ export default {
                 </span>
             </td>
 
-            <td :title="slotProps.entry.content.uri">
+            <td class="table-main" :title="slotProps.entry.content.uri">
                 {{ truncate(slotProps.entry.content.uri, 50) }}
             </td>
 
@@ -62,7 +62,7 @@ export default {
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                         <path
                             fill-rule="evenodd"
-                            d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h4.59l-2.1 1.95a.75.75 0 001.02 1.1l3.5-3.25a.75.75 0 000-1.1l-3.5-3.25a.75.75 0 10-1.02 1.1l2.1 1.95H6.75z"
+                            d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
                             clip-rule="evenodd"
                         />
                     </svg>

@@ -28,16 +28,16 @@ export default {
                 <td class="table-fit text-muted">Status</td>
                 <td>
                     <small
-                        class="badge badge-danger badge-sm"
+                        class="badge badge-danger"
                         v-if="slotProps.entry.content.failedJobs > 0 && slotProps.entry.content.progress < 100"
                     >
                         Failures
                     </small>
-                    <small class="badge badge-success badge-sm" v-if="slotProps.entry.content.progress == 100">
+                    <small class="badge badge-success" v-if="slotProps.entry.content.progress == 100">
                         Finished
                     </small>
                     <small
-                        class="badge badge-secondary badge-sm"
+                        class="badge badge-secondary"
                         v-if="
                             slotProps.entry.content.totalJobs == 0 ||
                             (slotProps.entry.content.pendingJobs > 0 && !slotProps.entry.content.failedJobs)

@@ -87,8 +87,8 @@ export default {
         </template>
 
         <template #after-attributes-card="slotProps">
-            <div class="mt-5">
-                <div class="card">
+            <div class="mt-4">
+                <div class="card overflow-hidden">
                     <iframe
                         :src="Telescope.basePath + '/telescope-api/mail/' + $route.params.id + '/preview'"
                         sandbox="allow-popups allow-popups-to-escape-sandbox"

@@ -86,8 +86,8 @@ export default {
         </template>
 
         <template #after-attributes-card="slotProps">
-            <div class="mt-5">
-                <div class="card mt-5 overflow-hidden">
+            <div class="mt-4">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a

@@ -38,7 +38,7 @@ export default {
 
         <template #after-attributes-card="slotProps">
             <div>
-                <div class="card mt-5" v-if="slotProps.entry.content.data">
+                <div class="card mt-4 overflow-hidden" v-if="slotProps.entry.content.data">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a

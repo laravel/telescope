@@ -173,8 +173,8 @@ export default {
                 <span>No entry found.</span>
             </div>
 
-            <div class="table-responsive border-top">
-                <table v-if="ready && entry" class="table mb-0 card-bg-secondary table-borderless">
+            <div>
+                <table v-if="ready && entry" class="table table-details mb-0">
                     <tbody>
                         <tr>
                             <td class="table-fit text-muted">Time</td>
@@ -259,12 +259,12 @@ export default {
         </div>
 
         <!-- User Information -->
-        <div class="card mt-5" v-if="ready && entry && entry.content.user && entry.content.user.id">
+        <div class="card mt-4 overflow-hidden" v-if="ready && entry && entry.content.user && entry.content.user.id">
             <div class="card-header d-flex align-items-center justify-content-between">
                 <h5>Authenticated User</h5>
             </div>
 
-            <table class="table mb-0 card-bg-secondary table-borderless">
+            <table class="table table-details mb-0">
                 <tr>
                     <td class="table-fit text-muted">ID</td>
 

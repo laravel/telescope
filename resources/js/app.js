@@ -55,6 +55,8 @@ const app = createApp({
             autoLoadsNewEntries: localStorage[LOCALSTORAGE_AUTOLOAD_KEY] === '1',
 
             recording: Telescope.recording,
+
+            navOpen: false,
         };
     },
 

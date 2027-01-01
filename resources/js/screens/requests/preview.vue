@@ -79,7 +79,7 @@ export default {
 
         <template #after-attributes-card="slotProps">
             <div>
-                <div class="card mt-5 overflow-hidden">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a
@@ -106,7 +106,7 @@ export default {
                         </copy-clipboard>
                     </div>
                 </div>
-                <div class="card mt-5">
+                <div class="card mt-4 overflow-hidden">
                     <ul class="nav nav-pills">
                         <li class="nav-item">
                             <a
