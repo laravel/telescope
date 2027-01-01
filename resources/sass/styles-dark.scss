@@ -10,8 +10,9 @@ $badge-font-weight: 500;
 $headings-font-weight: 500;
 
 $brand: #6366f1;
-$primary: $cloud-dark-9;
-$primary-hover: darken($primary, 5%);
+$primary: $slate-dark-12;
+$primary-hover: mix($black, $primary, 10%);
+$primary-text: $slate-dark-1;
 $secondary: $slate-dark-9;
 $success: $jade-dark-9;
 $info: $cyan-dark-9;
@@ -30,11 +31,11 @@ $border-radius-lg: 8px;
 
 $link-color: $cloud-dark-11;
 $link-hover-color: $cloud-dark-12;
-$title-link-color: $link-color;
+$title-link-color: $body-color;
 
 $hover-bg: $slate-dark-3;
 $icon-color: $slate-dark-9;
-$focus-ring: 0 0 0 3px $cloud-dark-4;
+$focus-ring: 0 0 0 3px $slate-dark-5;
 
 $border-color: $slate-dark-6;
 $table-border-color: $slate-dark-4;
@@ -58,12 +59,12 @@ $modal-backdrop-bg: $black;
 $modal-footer-border-color: $table-border-color;
 $modal-header-border-color: $table-border-color;
 
-$new-entries-bg: $cloud-dark-3;
+$new-entries-bg: $slate-dark-4;
 $new-code-entries-bg: $slate-dark-5;
 
 $btn-bg: $slate-dark-3;
-$btn-active-color: $cloud-dark-11;
-$btn-active-bg: $cloud-dark-3;
+$btn-active-color: $body-color;
+$btn-active-bg: $slate-dark-5;
 
 $badge-secondary-bg: $slate-dark-3;
 $badge-secondary-border: $slate-dark-5;

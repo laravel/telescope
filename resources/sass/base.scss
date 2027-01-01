@@ -241,7 +241,7 @@ button {
         h2,
         h5 {
             margin: 0;
-            font-size: $font-size-base;
+            font-size: 0.9375rem;
             overflow-wrap: anywhere;
         }
 
@@ -569,6 +569,12 @@ button {
 
 .btn-primary {
     &,
+    &:hover,
+    &:focus {
+        color: $primary-text;
+    }
+
+    &,
     &:focus {
         background-color: $primary;
         border-color: $primary;
@@ -683,22 +689,21 @@ button {
 }
 
 .card .nav-pills {
-    gap: 0 1.25rem;
-    padding: 0 1.25rem;
+    gap: 0.25rem;
+    padding: 0.5rem 0.625rem;
     background: $card-cap-bg;
     border-bottom: 1px solid $table-border-color;
 
     @include below(md) {
         flex-wrap: nowrap;
-        padding: 0 1rem;
+        padding: 0.5rem 0.375rem;
         overflow-x: auto;
         scrollbar-width: none;
     }
 
     .nav-link {
-        padding: 0.75rem 0;
-        border-bottom: 2px solid transparent;
-        border-radius: 0;
+        padding: 0.375rem 0.625rem;
+        border-radius: $border-radius;
         color: $text-muted;
         font-weight: 500;
         white-space: nowrap;
@@ -708,8 +713,7 @@ button {
         }
 
         &.active {
-            background: none;
-            border-bottom-color: $body-color;
+            background: $btn-active-bg;
             color: $body-color;
         }
 
@@ -785,7 +789,6 @@ button {
 
     h2 {
         min-width: 0;
-        font-size: 0.9375rem !important;
         line-height: 1.5rem;
     }
 
